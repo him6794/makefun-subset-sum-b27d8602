@@ -53,6 +53,8 @@ def _solve_one(nums, S):
     g = 0
     for v in items:
         g = gcd(g, v)
+        if g == 1:
+            break
     g = gcd(g, S)
     if g > 1:
         S //= g
