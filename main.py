@@ -130,7 +130,7 @@ def _solve_one(nums, S):
         for k in range(hi, cnt - 1, -1):
             _dp[k] = _dp[k] | ((_dp[k - cnt] << v) & mask)
         if hi >= k0:
-            for k in range(k0, best):
+            for k in range(max(k0, cnt), min(best, hi + 1)):
                 if _dp[k] & sbit:
                     best = k
                     break
