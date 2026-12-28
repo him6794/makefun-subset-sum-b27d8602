@@ -129,10 +129,11 @@ def _solve_one(nums, S):
         for k in range(hi, cnt - 1, -1):
             if dp[k - cnt]:
                 dp[k] = dp[k] | ((dp[k - cnt] << v) & mask)
-        for k in range(k0, best):
-            if dp[k] & sbit:
-                best = k
-                break
+        if hi >= k0:
+            for k in range(k0, best):
+                if dp[k] & sbit:
+                    best = k
+                    break
         if best == k0:
             return best
     return best if best <= n else -1
