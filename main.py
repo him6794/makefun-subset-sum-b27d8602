@@ -126,12 +126,13 @@ def _solve_one(nums, S):
         hi = min(used_items, best - 1)
         if hi <= 0:
             continue
+        _dp = dp
         for k in range(hi, cnt - 1, -1):
-            if dp[k - cnt]:
-                dp[k] = dp[k] | ((dp[k - cnt] << v) & mask)
+            if _dp[k - cnt]:
+                _dp[k] = _dp[k] | ((_dp[k - cnt] << v) & mask)
         if hi >= k0:
             for k in range(k0, best):
-                if dp[k] & sbit:
+                if _dp[k] & sbit:
                     best = k
                     break
         if best == k0:
