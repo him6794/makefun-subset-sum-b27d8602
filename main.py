@@ -64,8 +64,14 @@ def _solve_one(nums, S):
         return 1
     # Pair check.
     sset = set(items)
+    seen = set()
     for v in items:
-        if S - v in sset and S - v != v or (S - v == v and items.count(v) >= 2):
+        if v in seen:
+            continue
+        seen.add(v)
+        if S - v in sset and S - v != v:
+            return 2
+        if S - v == v and items.count(v) >= 2:
             return 2
     n = len(items)
     if n == 1:
