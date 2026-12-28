@@ -128,7 +128,9 @@ def _solve_one(nums, S):
             continue
         _dp = dp
         for k in range(hi, cnt - 1, -1):
-            _dp[k] = _dp[k] | ((_dp[k - cnt] << v) & mask)
+            src = _dp[k - cnt]
+            if src:
+                _dp[k] |= (src << v) & mask
         if hi >= k0:
             for k in range(max(k0, cnt), min(best, hi + 1)):
                 if _dp[k] & sbit:
